@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المعلم الافتراضي: الموسوعة الشاملة لدورة كريبس - الأستاذ قمداد الفارسي</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-dark: #111111;
+            --primary-green: #1b5e20;
+            --secondary-blue: #0d47a1;
+            --accent-orange: #e65100;
+            --danger-red: #b71c1c;
+            --border-style: 3px solid #000000;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: var(--border-style);
+            box-shadow: 8px 8px 0px #111;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 4px solid var(--primary-green);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 { font-size: 28px; font-weight: 900; margin: 0; }
+        .subtitle { color: var(--secondary-blue); font-size: 16px; margin-top: 5px; }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+
+        .simulation-area {
+            background: #ffffff;
+            border: var(--border-style);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        canvas {
+            max-width: 100%;
+            background-color: #ffffff;
+        }
+
+        .step-info-box {
+            width: 100%;
+            background: #e8f5e9;
+            border: 2px solid var(--primary-green);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            min-height: 70px;
+            box-sizing: border-box;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .control-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .data-card {
+            background: #fff;
+            border: var(--border-style);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 4px 4px 0px #222;
+        }
+
+        .btn {
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 900;
+            border-radius: 8px;
+            border: 2px solid #000;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-green { background: var(--primary-green); color: white; }
+        .btn-blue { background: var(--secondary-blue); color: white; }
+        .btn-orange { background: var(--accent-orange); color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #000; }
+        .btn:active { transform: translate(0, 0); box-shadow: none; }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .results-table th, .results-table td {
+            border: 2px solid #111;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .results-table th { background: #cfd8dc; }
+
+        .basics-card {
+            background: #e1f5fe;
+            border: 2px solid var(--secondary-blue);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .quiz-section {
+            background: #fff3cd;
+            border: var(--border-style);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 4px 4px 0px #111;
+        }
+
+        .option-btn {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            background: #fff;
+            border: 2px solid #111;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: right;
+            transition: 0.2s;
+        }
+
+        .option-btn:hover:not(:disabled) { background: #f5f5f5; }
+        .option-btn:disabled { cursor: not-allowed; }
+
+        .solution-box {
+            background: #ffffff;
+            border: 3px solid var(--danger-red);
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 15px;
+            background: #222;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>الشكل (6-5): تفاعلات التفاعل الرابط ودورة كريبس التفاعلية المتكاملة</h1>
+        <div class="subtitle">المختبر الافتراضي المطور للشهادة العامة العمانية | بإشراف الأستاذ قمداد الفارسي</div>
+    </header>
+
+    <div class="audio-btn-container">
+        <button class="btn btn-blue" onclick="speakLessonRealistic()">🔊 تشغيل الشرح الصوتي البشري المطور للدرس</button>
+    </div>
+
+    <div class="basics-card">
+        <h3>💡 ابدأ من الصفر: ما هي دورة كريبس ببساطة؟</h3>
+        <p>
+            الخلايا تأخذ طاقة الجلوكوز لتتخلص من الكربون المتبقي. الرموز مثل <strong>(3C)</strong> تعني جزيء يحتوي على 3 ذرات كربون، و <strong>(6C)</strong> يعني 6 ذرات كربون.
+            في كل مرة يتحول فيها مركب لآخر، يتم <strong>تكسير روابط الكربون</strong>، فينطلق كربون ميت خارج الجسم على شكل غاز التنفس العادم <strong>(CO₂)</strong>، وتتحول الطاقة الناتجة إلى نواقل ممتلئة بالهيدروجين والإلكترونات يطلق عليها البرنامج اسم النواقل المختزلة (NADH و FADH₂) تمهيداً لإنتاج طاقة ATP العظمى.
+        </p>
+    </div>
+
+    <div class="main-layout">
+        <div class="simulation-area">
+            <canvas id="krebsCanvas" width="600" height="520"></canvas>
+            
+            <div class="step-info-box" id="stepDescription">
+                المخطط متزامن بالكامل مع المنهج الوزاري. انقر على زر "المرحلة التفاعلية التالية" لمشاهدة الانشطار وتكسير الروابط كيميائياً خطوة بخطوة...
+            </div>
+            
+            <div style="display: flex; gap: 10px; width: 100%; margin-top: 15px;">
+                <button class="btn btn-orange" style="flex: 1;" onclick="nextStep()">⏩ المرحلة التفاعلية التالية</button>
+                <button class="btn btn-secondary" style="flex: 1;" onclick="resetSimulation()">🔄 إعادة ضبط المخطط</button>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <div class="data-card">
+                <h3>📊 حاسبة مخرجات كامبريدج</h3>
+                <label>اختر كمية المدخلات للتنفس الخلوي:</label>
+                <select id="inputType" style="width: 100%; padding: 10px; font-weight: bold; margin-bottom: 15px;" onchange="calculate()">
+                    <option value="pyruvate">جزيء بيروفات واحد (1 Pyruvate)</option>
+                    <option value="glucose">جزيء جلوكوز كامل (2 Pyruvate)</option>
+                </select>
+                <table class="results-table">
+                    <tr><th>المركب الناتج الحقيقي</th><th>الكمية بالأرقام المعنوية</th></tr>
+                    <tr><td>ATP (طاقة مباشرة)</td><td id="resATP">1 جزيء</td></tr>
+                    <tr><td>NADH (ناقل هيدروجين)</td><td id="resNADH">4 جزيء</td></tr>
+                    <tr><td>FADH₂ (ناقل هيدروجين)</td><td id="resFADH">1 جزيء</td></tr>
+                    <tr><td>CO₂ (غاز عادم منطلق)</td><td id="resCO2">3 جزيء</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-section">
+        <h2 style="margin-top:0; color: #856404;">🎯 بنك التقييم التفاعلي المستمر (مصلح ولا نهائي)</h2>
+        <p id="quizQuestion" style="font-size: 17px; line-height: 1.6;">جاري تحميل تحدي صِفّي متجدد...</p>
+        <div id="quizOptions"></div>
+        <div id="quizFeedback" style="margin-top: 15px; font-size: 19px; font-weight: 900;"></div>
+        <div class="solution-box" id="solutionBox"></div>
+        
+        <div style="text-align: center; margin-top: 20px; display: none;" id="nextQuizContainer">
+            <button class="btn btn-green" style="font-size:18px; padding:12px 30px;" onclick="generateQuestion()">🎯 اضغط هنا لتوليد سؤال جديد ومنع التكرار</button>
+        </div>
+    </div>
+
+    <footer>
+        جميع الحقوق محفوظة للأستاذ قمداد الفارسي | متوافق تماماً مع اختبارات دبلوم التعليم العام العماني | هاتف: 92818606
+    </footer>
+</div>
+
+<script>
+    const canvas = document.getElementById('krebsCanvas');
+    const ctx = canvas.getContext('2d');
+    let currentStep = 0;
+    let pulseCounter = 0;
+
+    const stages = [
+        { title: "التفاعل الرابط العلوي", desc: "ينشطر البيروفات (3C) وينطلق جزيء CO₂ ويختزل ناقل NAD+ ليتكون أسيتيل (2C) CoA.", highlight: "link" },
+        { title: "اتحاد السيترات (6C)", desc: "يرتبط أسيتيل CoA ثنائي الكربون مع الأكسالوأَسِيتَاتْ رباعي الكربون ليتكون السيترات سداسي الكربون في مطلع الدورة.", highlight: "citrate" },
+        { title: "إنتاج مركب خماسي الكربون (5C)", desc: "يُنزع الكربون التأكسدي الأول بداخل الدورة لينطلق CO₂ ويُختزل جزيء NADH ثانٍ ويقل الوزن الجزيئي للمركب.", highlight: "5c" },
+        { title: "إنتاج مركب رباعي الكربون (4C) + ATP", desc: "ينطلق جزيء CO₂ الأخير، ويُختزل NADH ثالث، ويتم إنتاج جزيء واحد من الـ ATP بفسفرة مباشرة للمادة المتفاعلة.", highlight: "4c_atp" },
+        { title: "إعادة تدوير الأكسالوأَسِيتَاتْ", desc: "تتغير ترتيب الروابط بين ذرات الكربون الأربعة ليُختزل ناقل FAD إلى FADH₂ وجزيء NADH رابع لإعادة توفير مركب البداية الحلقي.", highlight: "recycle" }
+    ];
+
+    function drawSimulation() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const cx = 300, cy = 310, r = 110;
+        pulseCounter += 0.05;
+        let activeGlow = Math.sin(pulseCounter) * 4 + 8;
+
+        // 1. رسم التفاعل الرابط العلوي
+        ctx.strokeStyle = '#333'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cx, 40); ctx.lineTo(cx, 150); ctx.stroke();
+
+        ctx.fillStyle = '#111'; ctx.font = "bold 13px Tahoma";
+        ctx.fillText("البيروفات (3C)", cx + 15, 55);
+        ctx.fillText("أسيتيل (2C) CoA", cx + 15, 140);
+
+        drawCurvedArrow(cx, 75, cx - 60, 65, "NAD+ ➔ NADH مُخْتَزَلْ", "#1565c0", currentStep===0);
+        drawCurvedArrow(cx, 105, cx + 60, 115, "➔ CO₂ (غاز عادم)", "#b71c1c", currentStep===0);
+
+        // 2. رسم حلقة دورة كريبس الأساسية
+        ctx.strokeStyle = '#1b5e20'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.fillStyle = '#1b5e20'; ctx.font = "black 18px Tahoma";
+        ctx.fillText("دَوْرَةُ كْرِيبْسْ", cx - 45, cy + 5);
+
+        let x6c = cx + r * Math.cos(-Math.PI/3), y6c = cy + r * Math.sin(-Math.PI/3);
+        drawTextNode(x6c, y6c, "سيترات (6C)", "right", currentStep===1?activeGlow:0);
+
+        drawCurvedArrow(cx + r - 20, cy - 40, cx + r + 50, cy - 35, "➔ CO₂", "#b71c1c", currentStep===2);
+        drawCurvedArrow(cx + r - 10, cy - 10, cx + r + 55, cy + 5, "➔ NADH مُخْتَزَلْ", "#1565c0", currentStep===2);
+
+        let x5c = cx + r * Math.cos(Math.PI/6), y5c = cy + r * Math.sin(Math.PI/6);
+        drawTextNode(x5c, y5c, "مركب خماسي الكربون (5C)", "right", currentStep===2?activeGlow:0);
+
+        drawCurvedArrow(cx + 40, cy + r - 10, cx + 80, cy + r + 35, "➔ CO₂", "#b71c1c", currentStep===3);
+        drawCurvedArrow(cx, cy + r - 5, cx + 15, cy + r + 40, "➔ NADH مُخْتَزَلْ", "#1565c0", currentStep===3);
+        drawCurvedArrow(cx - 50, cy + r - 10, cx - 90, cy + r + 35, "ADP ➔ ATP طاقة كيميائية", "#e65100", currentStep===3);
+
+        let x4c = cx + r * Math.cos(Math.PI*0.8), y4c = cy + r * Math.sin(Math.PI*0.8);
+        drawTextNode(x4c, y4c, "مركب رباعي الكربون (4C)", "left", currentStep===3?activeGlow:0);
+
+        drawCurvedArrow(cx - r + 15, cy + 30, cx - r - 60, cy + 45, "FAD ➔ FADH₂ مُخْتَزَلْ", "darkcyan", currentStep===4);
+        drawCurvedArrow(cx - r + 10, cy - 40, cx - r - 60, cy - 30, "➔ NADH مُخْتَزَلْ", "#1565c0", currentStep===4);
+
+        let xOxalo = cx + r * Math.cos(-Math.PI*0.7), yOxalo = cy + r * Math.sin(-Math.PI*0.7);
+        drawTextNode(xOxalo, yOxalo, "أكسالوأَسِيتَاتْ (4C)", "left", currentStep===4?activeGlow:0);
+
+        ctx.strokeStyle = '#555'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 5]);
+        ctx.beginPath(); ctx.moveTo(cx - 10, 150);
+        ctx.quadraticCurveTo(cx - 60, 170, x6c - 15, y6c - 15); ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    function drawTextNode(x, y, text, align, glowSize) {
+        if(glowSize > 0) {
+            ctx.fillStyle = "rgba(27, 94, 32, 0.3)";
+            ctx.beginPath(); ctx.arc(x, y, glowSize + 10, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.fillStyle = '#1b5e20';
+        ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#000'; ctx.font = "bold 12px Tahoma";
+        ctx.fillText(text, align==="right"? x + 12 : x - 155, y + 4);
+    }
+
+    function drawCurvedArrow(sx, sy, ex, ey, label, color, isActive) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = isActive ? 3 : 1.5;
+        ctx.beginPath(); ctx.moveTo(sx, sy);
+        ctx.quadraticCurveTo((sx+ex)/2, (sy+ey)/2 - 15, ex, ey); ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.font = isActive ? "bold 12px Tahoma" : "11px Tahoma";
+        ctx.fillText(label, ex > sx ? ex + 5 : ex - 125, ey + 4);
+    }
+
+    function nextStep() {
+        currentStep = (currentStep + 1) % stages.length;
+        document.getElementById('stepDescription').innerHTML = `<strong>المرحلة الحالية [${stages[currentStep].title}]:</strong> ${stages[currentStep].desc}`;
+    }
+
+    function resetSimulation() {
+        currentStep = 0;
+        document.getElementById('stepDescription').innerText = "تمت إعادة ضبط المخطط للمرحلة الأولى بنجاح.";
+    }
+
+    function calculate() {
+        const type = document.getElementById('inputType').value;
+        const factor = (type === 'glucose') ? 2 : 1;
+        document.getElementById('resATP').innerText = (1 * factor) + " جزيء";
+        document.getElementById('resNADH').innerText = (4 * factor) + " جزيء";
+        document.getElementById('resFADH').innerText = (1 * factor) + " جزيء";
+        document.getElementById('resCO2').innerText = (3 * factor) + " جزيء";
+    }
+
+    function speakLessonRealistic() {
+        window.speechSynthesis.cancel();
+        
+        let txt = "مَرْحَبًا بِكُمْ جَمِيعًا . مَعَكُمْ شَرْحُ الْبَرْنَامَجِ التَّفَاعُلِيّ لِلْأُسْتَاذِ قَمْدَادِ الْفَارِسِيّ . " + 
+                  "لِنَفْهَمَ دَوْرَةَ كْرِيبْسْ بِمُنْتَهَى السُّهُولَة . عِنْدَمَا يَنْشَطِرُ الْجُلُوكُوز ، يَنْتُجُ جُزَيْءُ الْبِيرُوفَاتْ . " + 
+                  "هَذَا الْجُزَيْءُ ثُلَاثِيُّ الْكَرْبُون ، يَدْخُلُ أَوَّلًا التَّفَاعُلَ الرَّابِطْ . فَيَفْقِدُ ذَرَّةَ كَرْبُون ، لِيَتَحَوَّلَ إِلَى أَسِيتِيلْ ثُنَائِيِّ الْكَرْبُونْ . " + 
+                  "بَعْدَهَا ، يَدْخُلُ الْأَسِيتِيلُ فِي الدَّوْرَةِ الْحَلَقِيَّةِ ، وَيَتَّحِدُ مَعَ أُوكْسَالُوأَسِيتَاتْ ، لِيُنْتِجَ السِّيتْرَاتْ سُدَاسِيَّ الْكَرْبُونْ . " + 
+                  "الْهَدَفُ النِّهَائِيُّ هُوَ تَمْزِيقُ رَوَابِطِ الْكَرْبُونِ هَذِهِ ، وَتَحْوِيلُ الطَّاقَةِ إِلَى جُزَيْئَاتِ أِي تِي بِي ، وَنَوَاقِلَ مُخْتَزَلَة .";
+                  
+        let u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'ar-OM';
+        u.rate = 0.82; 
+        u.pitch = 1.0;
+        window.speechSynthesis.speak(u);
+    }
+
+    let quizCorrectAnswer = "";
+    let quizDetails = {};
+    
+    const questionsBank = [
+        {
+            q: "[سؤال تطبيقي وزاري]: إذا دخلت (2) جزيء من البيروفات إلى الميتوكندريا، فما هو العدد الإجمالي لجزيئات NADH الناتجة من التفاعل الرابط ودورة كريبس معاً؟",
+            options: ["8 جزيئات", "6 جزيئات", "4 جزيئات", "2 جزيء"],
+            correct: "8 جزيئات",
+            solve: "البيروفات الواحد يعطي 1 NADH في التفاعل الرابط و3 NADH في دورة كريبس (المجموع = 4 جزيئات للبيروفات الواحد). إذن لجزيئين بيروفات: 2 × 4 = 8 جزيئات NADH مختزلة."
+        },
+        {
+            q: "[سؤال استدلالي]: لماذا يقل عدد ذرات الكربون من (6C) إلى (5C) ثم إلى (4C) داخل مسار الدورة الحلقي؟",
+            options: ["بسبب انطلاق الكربون على شكل غاز عادم CO₂", "بسبب تحول الكربون إلى جزيئات ماء", "لأن الإنزيمات تستهلك الكربون لإنتاج الأكسجين", "بسبب خروج جزيئات الجلوكوز خارج الخلية"],
+            correct: "بسبب انطلاق الكربون على شكل غاز عادم CO₂",
+            solve: "كل انخفاض في عدد ذرات الكربون بداخل الدورة يعود كيميائياً إلى تفاعل نزع الكربون التأكسدي، حيث تخرج ذرة الكربون وتتحد مع الأكسجين لتنطلق كغاز CO₂ عبر التنفس."
+        },
+        {
+            q: "[سؤال معرفي]: كم عدد جزيئات الطاقة المباشرة ATP الناتجة من دورة كريبس الفردية لجزيء بيروفات واحد فقط؟",
+            options: ["جزيء واحد (1)", "جزيئان (2)", "ثلاثة جزيئات (3)", "صفر جزيء"],
+            correct: "جزيء واحد (1)",
+            solve: "كل دورة كريبس فردية ناتجة من جزيء بيروفات واحد تقوم بفسفرة مباشرة لإنتاج جزيء واحد فقط من الـ ATP في الجانب السفلي من المخطط الوزاري."
+        }
+    ];
+
+    function generateQuestion() {
+        document.getElementById('quizFeedback').innerText = "";
+        document.getElementById('solutionBox').style.display = "none";
+        document.getElementById('nextQuizContainer').style.display = "none";
+
+        let qData = questionsBank[Math.floor(Math.random() * questionsBank.length)];
+        document.getElementById('quizQuestion').innerText = qData.q;
+        quizCorrectAnswer = qData.correct;
+        quizDetails = qData;
+
+        let shuffledOptions = [...qData.options].sort(() => Math.random() - 0.5);
+        const optionsDiv = document.getElementById('quizOptions');
+        optionsDiv.innerHTML = "";
+
+        shuffledOptions.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = "option-btn";
+            btn.innerText = opt;
+            btn.onclick = () => checkQuizAnswer(opt, btn);
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    const correctPhrases = ["أَسْمِيكَ ذِيبْ!", "كَفُؤْ عَلَيْكْ!", "أَنْتَ رَائِعْ!", "كُلَّ يَوْمٍ تَعَالْ!"];
+    const wrongPhrases = ["وَأَبُويَ عَلَيْكْ، سِيرْ الْعَبْ!", "يِبَالِكَ ضَرْبْ، رَكِّزْ!", "يَا خَرَابِي، أَعِدِ الْمُحَاوَلَةَ!", "لُزُومْ نَعْلَمْ الشَّيْخَ بِالسَّالِفَةِ!"];
+
+    function checkQuizAnswer(selected, clickedButton) {
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach(b => b.disabled = true);
+        
+        let feedback = document.getElementById('quizFeedback');
+        let solBox = document.getElementById('solutionBox');
+        
+        if(selected === quizCorrectAnswer) {
+            let p = correctPhrases[Math.floor(Math.random() * correctPhrases.length)];
+            clickedButton.style.backgroundColor = "#d4edda";
+            clickedButton.style.borderColor = "var(--primary-green)";
+            feedback.innerHTML = `<span style="color:var(--primary-green);">👏 ${p} إجابتك صحيحة مئة بالمئة.</span>`;
+            speakEffect(p);
+        } else {
+            let p = wrongPhrases[Math.floor(Math.random() * wrongPhrases.length)];
+            clickedButton.style.backgroundColor = "#f8d7da";
+            clickedButton.style.borderColor = "var(--danger-red)";
+            feedback.innerHTML = `<span style="color:var(--danger-red);">❌ ${p}</span>`;
+            
+            solBox.innerHTML = `<strong>💡 تفصيل طريقة الحل والتعليق العلمي الصحيح:</strong><br>${quizDetails.solve}`;
+            solBox.style.display = "block";
+            speakEffect(p);
+        }
+        
+        document.getElementById('nextQuizContainer').style.display = "block";
+    }
+
+    function speakEffect(text) {
+        window.speechSynthesis.cancel();
+        let u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ar-AE';
+        window.speechSynthesis.speak(u);
+    }
+
+    setInterval(() => {
+        drawSimulation();
+    }, 1000 / 30);
+
+    window.onload = () => {
+        calculate();
+        generateQuestion();
+    };
+</script>
+
+</body>
+</html>
+ف الابتدائي (Ip = ${i1} A)، فما هو نوع هذا المحول وماذا يحدث لجهده؟`;
+            quizCorrectAnswer = `محول خافض للجهد، لأن تيار الثانوي يزداد عندما يقل الجهد`;
+            options = [
+                `محول خافض للجهد، لأن تيار الثانوي يزداد عندما يقل الجهد`,
+                `محول رافع للجهد، لأن التيار يتبع الجهد طردياً`,
+                `محول عازل، لأن القدرة الكهربائية تضاعفت`,
+                `محول يحتاج لمصدر مستمر ليعمل`
+            ];
+            quizDetails = { i1: i1, i2: i2 };
+
+        } else {
+            currentQuizType = "series_vin";
+            const vSources = [200, 300, 160, 240, 120];
+            let qVsource = vSources[Math.floor(Math.random() * vSources.length)];
+            let qVbulb = Math.round(qVsource * 0.25);
+            let qVin = qVsource - qVbulb;
+
+            questionText = `[سؤال تطبيقي مركّب]: إذا كان جهد المصدر الكلي بدائرة التوالي V_source = ${qVsource} V، ويستهلك المصباح الأول (B) جهداً قدره V_bulb = ${qVbulb} V، كم يكون مقدار الجهد الفعلي الداخل للملف الابتدائي (V_in) لتوليد الحث؟`;
+            quizCorrectAnswer = `${qVin} فولت`;
+            options = [`${qVin} فولت`, `${qVsource} فولت`, `${qVbulb} فولت`, `${qVsource + qVbulb} فولت`];
+            quizDetails = { source: qVsource, bulb: qVbulb, vin: qVin };
+        }
+
+        document.getElementById('quizQuestion').innerText = questionText;
+        options.sort(() => Math.random() - 0.5);
+
+        let container = document.getElementById('quizOptions');
+        container.innerHTML = "";
+        options.forEach(opt => {
+            let b = document.createElement('button');
+            b.className = 'option-btn';
+            b.innerText = opt;
+            b.onclick = function() { checkQuizAnswer(opt, b); };
+            container.appendChild(b);
+        });
+    }
+
+    function checkQuizAnswer(selected, clickedButton) {
+        let f = document.getElementById('quizFeedback');
+        window.speechSynthesis.cancel();
+        
+        let allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (selected === quizCorrectAnswer) {
+            let randomCorrect = correctPhrases[Math.floor(Math.random() * correctPhrases.length)];
+            clickedButton.style.backgroundColor = "#d4edda";
+            clickedButton.style.borderColor = "var(--success)";
+            
+            f.innerHTML = `<span style='color:var(--success); font-weight:900;'>👏 ${randomCorrect} إجابتك صحيحة مئة بالمئة.</span>`;
+            triggerAudioEffect(true, randomCorrect);
+            
+            document.getElementById('nextQuestionContainer').style.display = "block";
+        } else {
+            let randomWrong = wrongPhrases[Math.floor(Math.random() * wrongPhrases.length)];
+            clickedButton.style.backgroundColor = "#f8d7da";
+            clickedButton.style.borderColor = "var(--danger)";
+            
+            let solutionHTML = "";
+            if (currentQuizType === "current_calc") {
+                solutionHTML = `
+                    <div class="solution-box">
+                        <strong>💡 طريقة الحل الصحيحة بالأرقام المعنوية:</strong><br>
+                        • العلاقة بين الجهد والتيار هي <strong>علاقة عكسية</strong> لثبات القدرة.<br>
+                        • القانون المستخدم: <code>(Vp / Vs) = (Is / Ip)</code><br>
+                        • بالتعويض: <code>(${quizDetails.v1} / ${quizDetails.v2}) = (Is / ${quizDetails.i1})</code><br>
+                        • إذن بالتقريب الرياضي: <code>Is = (${quizDetails.v1} × ${quizDetails.i1}) / ${quizDetails.v2} = <mark>${quizDetails.i2} أمبير</mark></code>.
+                    </div>`;
+            } else if (currentQuizType === "power_conservation") {
+                solutionHTML = `
+                    <div class="solution-box">
+                        <strong>💡 طريقة الحل الاستدلالية:</strong><br>
+                        • في المحول المثالي، تبلغ الكفاءة 100%، مما يعني أن القدرة ثابتة ومحفوظة تماماً في الجانبين.<br>
+                        • إذن: القدرة الثانوية (Ps) تساوي تماماً القدرة الابتدائية وتساوي <strong><mark>${quizDetails.powerVal} واط</mark></strong> دون تغيير.
+                    </div>`;
+            } else if (currentQuizType === "transformer_type") {
+                solutionHTML = `
+                    <div class="solution-box">
+                        <strong>💡 التوضيح والاستدلال العلمي:</strong><br>
+                        • بما أن شدة تيار المخرج ارتفعت، فإنه وعكسياً يجب أن ينخفض الجهد المخرج.<br>
+                        • المحول الذي يخفض الجهد يسمى <strong>محول خافض للجهد (Step-Down)</strong>.
+                    </div>`;
+            } else if (currentQuizType === "series_vin") {
+                solutionHTML = `
+                    <div class="solution-box">
+                        <strong>💡 طريقة الحل الحسابية للتوالي:</strong><br>
+                        • <code>V_in = V_source - V_bulb</code><br>
+                        • <code>V_in = ${quizDetails.source} - ${quizDetails.bulb} = <mark>${quizDetails.vin} فولت</mark></code>.
+                    </div>`;
+            }
+            
+            f.innerHTML = `<span style='color:var(--danger); font-weight:900;'>❌ ${randomWrong}</span> ${solutionHTML}`;
+            triggerAudioEffect(false, randomWrong);
+            
+            document.getElementById('nextQuestionContainer').style.display = "block";
+        }
+    }
+
+    function triggerAudioEffect(isCorrect, textToSpeak) {
+        let cleanText = textToSpeak.replace(/<[^>]*>/g, "");
+        let u = new SpeechSynthesisUtterance(cleanText);
+        u.lang = 'ar-AE'; 
+        u.rate = 0.85; 
+        
+        let audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let osc = audioCtx.createOscillator();
+        let gain = audioCtx.createGain();
+        osc.frequency.setValueAtTime(isCorrect ? 550 : 180, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.35);
+        
+        window.speechSynthesis.speak(u);
+    }
+
+    window.onload = function() {
+        calculateTransformer();
+        drawSimulation();
+        generateQuizQuestion();
+    };
+</script>
+
+</body>
+</html>
